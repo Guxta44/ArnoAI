@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Redes Sociais — Arno AI</title>
 <meta name="description" content="Siga a Arno AI no Instagram e entre no canal do WhatsApp para novidades, dicas de treino e atualizações do app.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://arnoai.com.br/redessociais/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redes Sociais — Arno AI">
+<meta property="og:description" content="Siga a Arno AI no Instagram e entre no canal do WhatsApp para novidades, dicas de treino e atualizações do app.">
+<meta property="og:url" content="https://arnoai.com.br/redessociais/">
+<meta propearty="og:locale" content="pt_BR">
+<meta property="og:image" content="https://arnoai.com.br/icone.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arnoai.com.br/icone.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../icone.png">
+<link rel="apple-touch-icon" href="../icone.png">
+<link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../redesign.css">
 <style>
   /* Estilos exclusivos desta página — reutilizam as variáveis do styles.css */
   main{ padding-top: 4.25rem; }
@@ -49,13 +63,9 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    width:4rem; height:4rem;
-    border:2px solid #000;
-    background:var(--primary);
-    color:#000;
+    width:4.5rem; height:4.5rem;
   }
-  .social-card--whatsapp .social-icon{ background:var(--signal); }
-  .social-icon svg{ width:2rem; height:2rem; }
+  .social-icon img{ width:100%; height:100%; display:block; }
 
   .social-handle{
     font-family:var(--font-mono);
@@ -94,38 +104,44 @@
   .social-note strong{ color:var(--foreground); }
 </style>
 </head>
-<body>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="header">
   <div class="container header-content">
     <a href="../index.html" class="logo">
-      <span class="logo-icon" style="display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary-foreground);background:var(--primary);">A</span>
+      <span class="logo-icon"><img src="../icone.png" alt="Arno AI" class="logo-icon-img" width="512" height="512"></span>
       <span class="logo-text">Arno AI</span>
     </a>
-    <nav class="nav-desktop">
-      <a href="../index.html" class="nav-link">Home</a>
-      <a href="../index.html#recursos" class="nav-link">Recursos</a>
-      <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
-      <a href="../index.html#treinos" class="nav-link">Treinos</a>
-      <a href="index.html" class="nav-link is-active">Redes Sociais</a>
-      <a href="../index.html#contato" class="nav-link">Contato</a>
-    </nav>
+    <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#recursos" class="nav-link">Recursos</a>
+        <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
+        <a href="../index.html#treinos" class="nav-link">Treinos</a>
+        <a href="../redessociais/index.html" class="nav-link" aria-current="page">Redes Sociais</a>
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+        <a href="../FAQ/index.html" class="nav-link">FAQ</a>
+      </nav>
     <div class="header-actions">
-      <a href="#" class="btn btn-primary">Baixar App</a>
+      <a href="https://github.com/Guxta44/ArnoAI/releases/latest/download/ArnoAI.exe" download="ArnoAI.exe" class="btn btn-primary" style="text-decoration:none;">Baixar para Windows</a>
     </div>
-    <button class="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg class="close-icon hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
   </div>
-  <nav class="nav-mobile hidden">
-    <a href="../index.html" class="nav-link">Home</a>
-    <a href="../index.html#recursos" class="nav-link">Recursos</a>
-    <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
-    <a href="../index.html#treinos" class="nav-link">Treinos</a>
-    <a href="index.html" class="nav-link is-active">Redes Sociais</a>
-    <a href="../index.html#contato" class="nav-link">Contato</a>
-  </nav>
+  <nav class="nav-mobile hidden" id="mobileMenu" aria-label="Navegação mobile">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#recursos" class="nav-link">Recursos</a>
+        <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
+        <a href="../index.html#treinos" class="nav-link">Treinos</a>
+        <a href="../redessociais/index.html" class="nav-link" aria-current="page">Redes Sociais</a>
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+        <a href="../FAQ/index.html" class="nav-link">FAQ</a>
+        
+      </nav>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
   <section class="social-hero container">
     <span class="eyebrow" style="justify-content:center;">// Comunidade</span>
     <h1 class="section-title">Siga a Arno AI</h1>
@@ -140,12 +156,8 @@
 
         <!-- Instagram -->
         <article class="social-card">
-          <div class="social-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="18" height="18" rx="0"></rect>
-              <circle cx="12" cy="12" r="4.2"></circle>
-              <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle>
-            </svg>
+          <div class="social-icon">
+            <img src="instagram.svg" alt="Logo do Instagram" width="512" height="512">
           </div>
           <span class="social-handle">@arno_a2004</span>
           <h2>Instagram</h2>
@@ -155,11 +167,8 @@
 
         <!-- WhatsApp Channel -->
         <article class="social-card social-card--whatsapp">
-          <div class="social-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4 20l1.4-4.2A8 8 0 1 1 9 18.6L4 20Z"></path>
-              <path d="M8.5 9.8c.3 2 2.2 3.9 4.2 4.2" stroke-linecap="round"></path>
-            </svg>
+          <div class="social-icon">
+            <img src="whatsapp.svg" alt="Logo do WhatsApp" width="512" height="512">
           </div>
           <span class="social-handle">Canal oficial</span>
           <h2>WhatsApp</h2>
@@ -179,7 +188,7 @@
 <footer class="footer">
   <div class="container footer-content">
     <div>
-      <p class="footer-dev">ArnoAI © 2026 — Desenvolvido por ROBEN</p>
+      <p class="footer-dev">ArnoAI © 2026 — Desenvolvido por Gusta</p>
       <p class="footer-contact-line">
         <a href="mailto:arnoai2026@gmail.com" class="footer-email-link">arnoai2026@gmail.com</a>
       </p>
@@ -187,33 +196,19 @@
     <nav class="footer-links">
       <a href="../index.html" class="footer-link">Página Inicial</a>
       <a href="index.html" class="footer-link" aria-current="page">Redes Sociais</a>
-      <a href="#" class="footer-link">Política de Privacidade</a>
-      <a href="#" class="footer-link">Termos de Uso</a>
-      <a href="#" class="footer-link">Contato</a>
+      <a href="../politica/index.html" class="footer-link">Política de Privacidade</a>
+      <a href="../termos/index.html" class="footer-link">Termos de Uso</a>
+      <a href="../sobre/index.html" class="footer-link">Sobre</a>
+      <a href="../FAQ/index.html" class="footer-link">FAQ</a>
+      <a href="../contato/index.html" class="footer-link">Contato</a>
     </nav>
   </div>
 </footer>
 
 <button class="back-to-top" aria-label="Voltar ao topo">↑</button>
 
-<script>
-  // Voltar ao topo
-  var backToTop = document.querySelector('.back-to-top');
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 400) { backToTop.classList.add('is-visible'); }
-    else { backToTop.classList.remove('is-visible'); }
-  });
-  backToTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // Menu mobile
-  var menuBtn = document.querySelector('.mobile-menu-btn');
-  var navMobile = document.querySelector('.nav-mobile');
-  menuBtn.addEventListener('click', function () {
-    navMobile.classList.toggle('hidden');
-  });
-</script>
+<script src="../script.js"></script>
+<script src="../redesign.js"></script>
 
 </body>
 </html>
