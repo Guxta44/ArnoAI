@@ -1,22 +1,41 @@
-/* Interações do redesign Arno AI: progresso, cursor e cards responsivos */
+/* Interações do redesign Arno AI: barra de progresso e aviso de download no celular */
 (function(){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
  const progress=document.createElement('div');progress.className='arno-scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
  let ticking=false;
  function update(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform='scaleX('+ (max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)+')';ticking=false}
  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
- if(reduced)return;
- if(fine){
-  const dot=document.createElement('div'),ring=document.createElement('div');dot.className='arno-cursor';ring.className='arno-cursor-ring';dot.setAttribute('aria-hidden','true');ring.setAttribute('aria-hidden','true');document.body.append(dot,ring);
-  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
-  document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px';document.body.style.setProperty('--pointer-x',x+'px');document.body.style.setProperty('--pointer-y',y+'px');dot.classList.add('is-visible');ring.classList.add('is-visible')},{passive:true});
-  function follow(){rx+=(x-rx)*.17;ry+=(y-ry)*.17;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)}follow();
-  document.addEventListener('mouseover',e=>ring.classList.toggle('is-hovering',!!e.target.closest('a,button,.feature-card,.workout-card,.step,.print-item')));
-  document.addEventListener('mouseleave',()=>{dot.classList.remove('is-visible');ring.classList.remove('is-visible')});
-  document.querySelectorAll('.feature-card,.workout-card,.print-item').forEach(card=>{
-   card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px');card.style.transform='perspective(900px) rotateX('+((.5-py)*2.5)+'deg) rotateY('+((px-.5)*3.5)+'deg) translateY(-4px)'});
-   card.addEventListener('mouseleave',()=>card.style.transform='');
+})();
+
+/* Fase 1: no celular, avisar que o download é para Windows (com opção de baixar mesmo assim) */
+(function(){
+ var coarse=window.matchMedia('(pointer: coarse)').matches;
+ var small=window.innerWidth<768;
+ var mobileUA=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(!(coarse&&(small||mobileUA)))return;
+ document.querySelectorAll('a[href*="ArnoAI.exe"]').forEach(function(link){
+  link.addEventListener('click',function(e){
+   e.preventDefault();
+   var prev=document.activeElement;
+   var backdrop=document.createElement('div');backdrop.className='arno-dlg-backdrop';
+   backdrop.innerHTML='<div class="arno-dlg" role="dialog" aria-modal="true" aria-labelledby="arnoDlgTitle">'
+    +'<h2 id="arnoDlgTitle">Você está no celular</h2>'
+    +'<p>O Arno AI está disponível para <strong>Windows</strong>. Abra esta página no computador para instalar. A versão Android está em desenvolvimento e o iPhone consta como em breve (sem data anunciada).</p>'
+    +'<div class="arno-dlg-actions">'
+    +'<button type="button" class="btn btn-outline" data-close>Entendi</button>'
+    +'<a class="btn btn-primary" data-go>Baixar mesmo assim</a>'
+    +'</div></div>';
+   var go=backdrop.querySelector('[data-go]');
+   go.href=link.href; go.setAttribute('download','ArnoAI.exe');
+   document.body.appendChild(backdrop);
+   var closeBtn=backdrop.querySelector('[data-close]');
+   function close(){ backdrop.remove(); document.removeEventListener('keydown',onKey); if(prev&&prev.focus)prev.focus(); }
+   function onKey(ev){ if(ev.key==='Escape')close(); }
+   document.addEventListener('keydown',onKey);
+   closeBtn.addEventListener('click',close);
+   go.addEventListener('click',function(){ setTimeout(close,0); });
+   backdrop.addEventListener('click',function(ev){ if(ev.target===backdrop)close(); });
+   closeBtn.focus();
   });
- }
+ });
 })();
