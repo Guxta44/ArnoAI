@@ -3,43 +3,57 @@
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/sobre/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/sobre/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/FAQ/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/FAQ/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/saibamais/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/saibamais/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/politica/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/contato/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://guxta44.github.io/ArnoAI/termos/</loc>
-        <lastmod>2026-07-11</lastmod>
+        <loc>https://arnoai.com.br/redessociais/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://arnoai.com.br/politica/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://arnoai.com.br/termos/</loc>
+        <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
