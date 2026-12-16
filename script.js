@@ -1,35 +1,28 @@
 // Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-const menuIcon = mobileMenuBtn.querySelector('.menu-icon');
-const closeIcon = mobileMenuBtn.querySelector('.close-icon');
 
-let isMenuOpen = false;
+if (mobileMenuBtn && mobileMenu) {
+  const menuIcon = mobileMenuBtn.querySelector('.menu-icon');
+  const closeIcon = mobileMenuBtn.querySelector('.close-icon');
+  let isMenuOpen = false;
 
-mobileMenuBtn.addEventListener('click', () => {
-  isMenuOpen = !isMenuOpen;
-  
-  if (isMenuOpen) {
-    mobileMenu.classList.remove('hidden');
-    menuIcon.classList.add('hidden');
-    closeIcon.classList.remove('hidden');
-  } else {
-    mobileMenu.classList.add('hidden');
-    menuIcon.classList.remove('hidden');
-    closeIcon.classList.add('hidden');
+  function setMenu(open) {
+    isMenuOpen = open;
+    mobileMenu.classList.toggle('hidden', !open);
+    if (menuIcon) menuIcon.classList.toggle('hidden', open);
+    if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   }
-});
 
-// Close mobile menu when clicking on a link
-const mobileNavLinks = mobileMenu.querySelectorAll('.nav-link');
-mobileNavLinks.forEach(link => {
-  link.addEventListener('click', () => {
-    isMenuOpen = false;
-    mobileMenu.classList.add('hidden');
-    menuIcon.classList.remove('hidden');
-    closeIcon.classList.add('hidden');
+  mobileMenuBtn.addEventListener('click', () => setMenu(!isMenuOpen));
+
+  // Close mobile menu when clicking on a link
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
   });
-});
+}
 
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -55,15 +48,15 @@ let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
   const currentScroll = window.pageYOffset;
-  
-  if (currentScroll > 50) {
-    header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
-  } else {
-    header.style.backgroundColor = 'rgba(18, 18, 18, 0.8)';
+
+  if (header) {
+    header.style.backgroundColor = currentScroll > 50
+      ? 'rgba(10, 10, 10, 0.97)'
+      : 'rgba(10, 10, 10, 0.9)';
   }
-  
+
   lastScroll = currentScroll;
-});
+}, { passive: true });
 
 // Animate elements on scroll
 const observerOptions = {
@@ -94,64 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(el);
   });
 });
-
-// Workout card hover effect
-const workoutCards = document.querySelectorAll('.workout-card');
-workoutCards.forEach(card => {
-  card.addEventListener('mouseenter', () => {
-    card.style.transform = 'scale(1.05)';
-  });
-  
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'scale(1)';
-  });
-});
-
-// Button click animation
-const buttons = document.querySelectorAll('.btn');
-buttons.forEach(button => {
-  button.addEventListener('click', function(e) {
-    // Create ripple effect
-    const ripple = document.createElement('span');
-    const rect = this.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = e.clientX - rect.left - size / 2;
-    const y = e.clientY - rect.top - size / 2;
-    
-    ripple.style.cssText = `
-      position: absolute;
-      width: ${size}px;
-      height: ${size}px;
-      left: ${x}px;
-      top: ${y}px;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      transform: scale(0);
-      animation: ripple 0.6s ease-out;
-      pointer-events: none;
-    `;
-    
-    this.style.position = 'relative';
-    this.style.overflow = 'hidden';
-    this.appendChild(ripple);
-    
-    setTimeout(() => {
-      ripple.remove();
-    }, 600);
-  });
-});
-
-// Add ripple animation keyframes
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes ripple {
-    to {
-      transform: scale(4);
-      opacity: 0;
-    }
-  }
-`;
-document.head.appendChild(style);
 
 /* =========================================================
    A PARTIR DAQUI: apenas ADIÇÕES novas para o redesign premium.
@@ -226,49 +161,6 @@ document.head.appendChild(style);
   statValues.forEach(el => countObserver.observe(el));
 })();
 
-// Parallax leve nas manchas de luz (blobs) e no mockup do app,
-// seguindo o movimento do mouse — bem sutil, sem exagero.
-(function () {
-  const blobs = document.querySelectorAll('.hero-blob');
-  const phone = document.querySelector('.hero-visual .phone-mock');
-  if (!blobs.length && !phone) return;
-
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  hero.addEventListener('mousemove', (e) => {
-    const { innerWidth, innerHeight } = window;
-    const x = (e.clientX / innerWidth - 0.5);
-    const y = (e.clientY / innerHeight - 0.5);
-
-    blobs.forEach((blob, i) => {
-      const factor = i % 2 === 0 ? 18 : -14;
-      blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
-    });
-
-    if (phone) {
-      phone.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
-    }
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    blobs.forEach(blob => { blob.style.transform = ''; });
-    if (phone) phone.style.transform = '';
-  });
-})();
-
-// Efeito de brilho seguindo o cursor dentro dos cards de recursos
-(function () {
-  const cards = document.querySelectorAll('.feature-card');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
-})();
-
 // Alternância entre as abas "App Mobile" e "Versão PC" na seção de prints
 (function () {
   const tabs = document.querySelectorAll('.view-tab');
@@ -276,10 +168,16 @@ document.head.appendChild(style);
   if (!tabs.length || !panels.length) return;
 
   tabs.forEach(tab => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', String(tab.classList.contains('is-active')));
     tab.addEventListener('click', () => {
       const view = tab.dataset.view;
 
-      tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
       panels.forEach(panel => {
         panel.classList.toggle('hidden', panel.dataset.panel !== view);
       });
@@ -287,8 +185,16 @@ document.head.appendChild(style);
   });
 })();
 (function () {
-  const backToTop = document.getElementById('backToTop');
-  if (!backToTop) return;
+  // Reaproveita o botão da página ou cria um (home/contato não tinham botão)
+  let backToTop = document.getElementById('backToTop') || document.querySelector('.back-to-top');
+  if (!backToTop) {
+    backToTop = document.createElement('button');
+    backToTop.id = 'backToTop';
+    backToTop.className = 'back-to-top';
+    backToTop.setAttribute('aria-label', 'Voltar ao topo');
+    backToTop.textContent = '↑';
+    document.body.appendChild(backToTop);
+  }
 
   window.addEventListener('scroll', () => {
     backToTop.classList.toggle('is-visible', window.scrollY > 600);
@@ -298,6 +204,7 @@ document.head.appendChild(style);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
+
 
 // Destaca no menu o link da seção que está visível na tela
 (function () {
@@ -322,22 +229,3 @@ document.head.appendChild(style);
   sections.forEach(section => navObserver.observe(section));
 })();
 
-// Leve efeito magnético nos botões principais do hero: o botão
-// "puxa" alguns pixels na direção do cursor. Sutil, some no touch.
-(function () {
-  if (window.matchMedia('(hover: none)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const magneticButtons = document.querySelectorAll('.hero-buttons .btn-primary, .cta-box .btn-primary');
-  magneticButtons.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.35 - 2}px)`;
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
-})();
