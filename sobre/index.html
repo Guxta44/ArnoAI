@@ -8,23 +8,23 @@
   <meta name="description" content="Conheça a história por trás do Arno AI: um projeto criado para levar treinos personalizados e gratuitos, com Inteligência Artificial, a quem não pode pagar uma academia.">
   <meta name="keywords" content="sobre, arno ai, história, treino gratuito, academia, fitness, IA, inteligência artificial, personal trainer, musculação">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://guxta44.github.io/ArnoAI/sobre/">
+  <link rel="canonical" href="https://arnoai.com.br/sobre/">
 
-  <meta name="theme-color" content="#39FF88">
+  <meta name="theme-color" content="#0A0A0A">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sobre - Arno AI">
   <meta property="og:description" content="Conheça a história por trás do Arno AI, um projeto criado para tornar o treino personalizado acessível a todos.">
-  <meta property="og:image" content="https://guxta44.github.io/ArnoAI/icone.png">
-  <meta property="og:url" content="https://guxta44.github.io/ArnoAI/sobre/">
+  <meta property="og:image" content="https://arnoai.com.br/icone.png">
+  <meta property="og:url" content="https://arnoai.com.br/sobre/">
   <meta property="og:locale" content="pt_BR">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sobre - Arno AI">
   <meta name="twitter:description" content="Conheça a história por trás do Arno AI, um projeto criado para tornar o treino personalizado acessível a todos.">
-  <meta name="twitter:image" content="https://guxta44.github.io/ArnoAI/icone.png">
+  <meta name="twitter:image" content="https://arnoai.com.br/icone.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,7 @@
 
   <!-- Reutiliza a folha de estilos principal do site (nenhuma regra existente é alterada) -->
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../redesign.css">
 
   <link rel="icon" type="image/png" sizes="512x512" href="../icone.png">
   <link rel="apple-touch-icon" href="../icone.png">
@@ -186,28 +187,23 @@
     }
   </style>
 </head>
-<body>
+<body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="header">
     <div class="container header-content">
       <a href="../index.html" class="logo" style="text-decoration: none; color: inherit;">
-        <div class="logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.4 14.4 9.6 9.6"/>
-            <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
-            <path d="m21.5 21.5-1.4-1.4"/>
-            <path d="M3.9 3.9 2.5 2.5"/>
-            <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
-          </svg>
-        </div>
+        <div class="logo-icon"><img src="../icone.png" alt="Arno AI" class="logo-icon-img" width="512" height="512"></div>
         <span class="logo-text">Arno AI</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="../index.html" class="nav-link">Home</a>
         <a href="../index.html#recursos" class="nav-link">Recursos</a>
-        <a href="../index.html#treinos" class="nav-link">Treinos</a>
         <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
+        <a href="../index.html#treinos" class="nav-link">Treinos</a>
         <a href="../redessociais/index.html" class="nav-link">Redes Sociais</a>
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+        <a href="../FAQ/index.html" class="nav-link">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -234,17 +230,20 @@
     </div>
 
     <nav class="nav-mobile hidden" id="mobileMenu" aria-label="Navegação mobile">
-      <a href="../index.html#recursos" class="nav-link">Recursos</a>
-      <a href="../index.html#treinos" class="nav-link">Treinos</a>
-      <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
-      <a href="../redessociais/index.html" class="nav-link">Redes Sociais</a>
-      <a href="../index.html" class="btn btn-primary btn-full" style="text-decoration: none;">Voltar ao Início</a>
-    </nav>
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#recursos" class="nav-link">Recursos</a>
+        <a href="../index.html#como-funciona" class="nav-link">Como Funciona</a>
+        <a href="../index.html#treinos" class="nav-link">Treinos</a>
+        <a href="../redessociais/index.html" class="nav-link">Redes Sociais</a>
+        <a href="../contato/index.html" class="nav-link">Contato</a>
+        <a href="../FAQ/index.html" class="nav-link">FAQ</a>
+        <a href="../index.html" class="btn btn-primary btn-full" style="text-decoration: none;">Voltar ao Início</a>
+      </nav>
   </header>
 
   <main>
     <!-- ===================== HERO ===================== -->
-    <section class="about-hero">
+    <section id="conteudo" tabindex="-1" class="about-hero">
       <div class="hero-bg">
         <div class="hero-blob hero-blob-1"></div>
         <div class="hero-blob hero-blob-2"></div>
@@ -511,17 +510,17 @@
 
         <div class="workouts-grid about-reveal" style="grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); max-width: 42rem; margin: 0 auto;">
           <div class="workout-card" style="cursor: default;">
-            <span class="workout-emoji">🖥️</span>
+            <span class="workout-emoji" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
             <span class="workout-name">Windows</span>
             <span class="about-status about-status-live"><span class="about-status-dot"></span>Disponível</span>
           </div>
           <div class="workout-card" style="cursor: default;">
-            <span class="workout-emoji">🤖</span>
+            <span class="workout-emoji" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></span>
             <span class="workout-name">Android</span>
             <span class="about-status about-status-progress"><span class="about-status-dot"></span>Em desenvolvimento</span>
           </div>
           <div class="workout-card" style="cursor: default;">
-            <span class="workout-emoji">🍎</span>
+            <span class="workout-emoji" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></span>
             <span class="workout-name">iPhone</span>
             <span class="about-status about-status-progress"><span class="about-status-dot"></span>Em breve</span>
           </div>
@@ -543,13 +542,13 @@
             Baixe o Arno AI agora e comece a treinar com um plano feito especialmente para você,
             de graça e com segurança.
           </p>
-          <a href="https://github.com/Guxta44/ArnoAI/releases/download/v1.0/arno_ai.exe?raw=true" download="arno_ai.exe" class="btn btn-primary btn-lg" style="text-decoration: none;">
+          <a href="https://github.com/Guxta44/ArnoAI/releases/latest/download/ArnoAI.exe" download="ArnoAI.exe" class="btn btn-primary btn-lg" style="text-decoration: none;">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" x2="12" y1="15" y2="3"/>
             </svg>
-            Baixar Aplicativo Grátis
+            Baixar para Windows
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m9 18 6-6-6-6"/>
             </svg>
@@ -562,15 +561,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <a href="../index.html" class="logo" style="text-decoration: none; color: inherit;">
-        <div class="logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.4 14.4 9.6 9.6"/>
-            <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
-            <path d="m21.5 21.5-1.4-1.4"/>
-            <path d="M3.9 3.9 2.5 2.5"/>
-            <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
-          </svg>
-        </div>
+        <div class="logo-icon"><img src="../icone.png" alt="Arno AI" class="logo-icon-img" width="512" height="512"></div>
         <span class="logo-text">Arno AI</span>
       </a>
 
@@ -655,5 +646,6 @@
       });
     })();
   </script>
+<script src="../redesign.js"></script>
 </body>
 </html>
