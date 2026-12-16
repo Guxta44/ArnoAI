@@ -2,4 +2,4 @@ User-agent: *
 
 Allow: /
 
-Sitemap: https://guxta44.github.io/ArnoAI/sitemap.xml
+Sitemap: https://arnoai.com.br/sitemap.xml
